@@ -1,0 +1,181 @@
+{
+  "rules_version": "1.0.0",
+  "default_currency": "INR",
+  "policy_rules_notice": "Provider options, waiting periods, exclusions, and pre-authorization rules below are illustrative sample policy rules for estimation only. They do NOT represent live insurer integrations or official claim approval.",
+  "providers": [
+    {
+      "provider_id": "star-health-sample",
+      "name": "Star Health Insurance (Illustrative Sample)",
+      "is_sample_profile": true,
+      "note": "Illustrative sample profile only — no live insurer API connection."
+    },
+    {
+      "provider_id": "hdfc-ergo-sample",
+      "name": "HDFC ERGO Health (Illustrative Sample)",
+      "is_sample_profile": true,
+      "note": "Illustrative sample profile only — no live insurer API connection."
+    },
+    {
+      "provider_id": "icici-lombard-sample",
+      "name": "ICICI Lombard Health (Illustrative Sample)",
+      "is_sample_profile": true,
+      "note": "Illustrative sample profile only — no live insurer API connection."
+    },
+    {
+      "provider_id": "niva-bupa-sample",
+      "name": "Niva Bupa Health (Illustrative Sample)",
+      "is_sample_profile": true,
+      "note": "Illustrative sample profile only — no live insurer API connection."
+    },
+    {
+      "provider_id": "new-india-sample",
+      "name": "New India Assurance (Illustrative Sample)",
+      "is_sample_profile": true,
+      "note": "Illustrative sample profile only — no live insurer API connection."
+    },
+    {
+      "provider_id": "other-insurer",
+      "name": "Other / Custom Insurer",
+      "is_sample_profile": true,
+      "note": "Enter your insurer name manually; illustrative sample rules still apply."
+    }
+  ],
+  "policy_types": [
+    "Individual Health",
+    "Family Floater",
+    "Corporate Group",
+    "Senior Citizen",
+    "Top-Up / Super Top-Up",
+    "Not Specified"
+  ],
+  "network_statuses": [
+    { "value": "in_network", "label": "In-Network (Cashless Eligible)" },
+    { "value": "out_of_network", "label": "Out-of-Network (Reimbursement)" },
+    { "value": "unknown", "label": "Unknown / Unverified" }
+  ],
+  "initial_waiting_period_days": 30,
+  "specific_waiting_period_rules": [
+    {
+      "rule_id": "wait-orthopedic",
+      "category": "Joint Replacement / Orthopedic Procedures",
+      "keywords": ["knee replacement", "hip replacement", "arthroplasty", "orthopedic implant"],
+      "waiting_months": 24,
+      "reason": "Illustrative sample 24-month waiting period commonly applied to elective joint replacement procedures unless accidental."
+    },
+    {
+      "rule_id": "wait-cataract-ent",
+      "category": "Cataract / ENT / Hernia / Gallstone Procedures",
+      "keywords": ["cataract", "hernia", "tonsillectomy", "gallstone", "cholecystectomy", "sinus surgery"],
+      "waiting_months": 24,
+      "reason": "Illustrative sample 24-month waiting period commonly applied to specified named procedures."
+    }
+  ],
+  "pre_auth_keywords": [
+    "mri",
+    "ct scan",
+    "pet scan",
+    "surgery",
+    "surgical",
+    "icu",
+    "intensive care",
+    "room charge",
+    "ward charge",
+    "angioplasty",
+    "dialysis",
+    "chemotherapy",
+    "implant",
+    "arthroplasty"
+  ],
+  "pre_auth_amount_threshold_inr": 10000.0,
+  "non_covered_exclusions": [
+    {
+      "rule_id": "ins-excl-admin",
+      "category": "Administrative & Registration Charges",
+      "keywords": ["registration fee", "admission kit", "administrative fee", "documentation fee", "medical record fee", "file charge"],
+      "reason": "Administrative, admission kit, and documentation charges are typically non-payable under standard health policy exclusions."
+    },
+    {
+      "rule_id": "ins-excl-comfort",
+      "category": "Personal Comfort & Non-Medical Expenses",
+      "keywords": ["toiletries", "hygiene kit", "patient kit", "guest meal", "attendant meal", "tv charge", "wifi", "telephone", "linen fee"],
+      "reason": "Attendant meals, toiletries, and non-medical convenience items are generally excluded from inpatient reimbursement."
+    },
+    {
+      "rule_id": "ins-excl-cosmetic",
+      "category": "Cosmetic / Elective Non-Therapeutic Items",
+      "keywords": ["cosmetic", "aesthetic", "whitening", "spa", "wellness pack"],
+      "reason": "Cosmetic or non-medically necessary elective services are typically excluded unless reconstructive post-trauma."
+    },
+    {
+      "rule_id": "ins-excl-sundries",
+      "category": "Unbundled Non-Payable Consumables",
+      "keywords": ["thermometer", "cotton swab", "tissue", "sanitizing wipe", "disposable apron", "glove", "syringes"],
+      "reason": "Routine unbundled consumables/sundries are frequently classified as non-payable or bundled under standard IRDAI-style non-medical expense lists (illustrative rule)."
+    }
+  ],
+  "partial_coverage_rules": [
+    {
+      "rule_id": "ins-partial-room",
+      "category": "Room / Bed / ICU Rent Sub-Limit Check",
+      "keywords": ["room charge", "room rent", "deluxe room", "suite room", "private room"],
+      "covered_ratio": 0.75,
+      "reason": "Room rent categories may be subject to policy room-rent caps (illustrative 75% eligible estimate pending exact policy schedule)."
+    },
+    {
+      "rule_id": "ins-partial-supplements",
+      "category": "Nutritional / Vitamin Supplements",
+      "keywords": ["multivitamin", "protein powder", "nutritional supplement", "vitamin d3"],
+      "covered_ratio": 0.5,
+      "reason": "Supplements may be partially covered only when documented as medically necessary inpatient therapy (illustrative 50% estimate)."
+    }
+  ],
+  "covered_clinical_keywords": [
+    "consultation",
+    "blood count",
+    "cbc",
+    "x-ray",
+    "xray",
+    "ultrasound",
+    "sonography",
+    "ecg",
+    "ekg",
+    "mri",
+    "ct scan",
+    "saline",
+    "injection",
+    "paracetamol",
+    "cefotaxime",
+    "amoxicillin",
+    "antibiotic",
+    "medicine",
+    "lab",
+    "pathology",
+    "radiology",
+    "diagnostic",
+    "icu",
+    "surgery",
+    "therapy",
+    "dialysis",
+    "anesthesia",
+    "tablet",
+    "capsule",
+    "syrup",
+    "ointment",
+    "dressing",
+    "suture",
+    "nebulization",
+    "oxygen",
+    "physiotherapy",
+    "blood test",
+    "urine",
+    "culture",
+    "scan",
+    "echo",
+    "nursing",
+    "ward",
+    "bed",
+    "doctor",
+    "surgeon",
+    "pharmacy"
+  ]
+}

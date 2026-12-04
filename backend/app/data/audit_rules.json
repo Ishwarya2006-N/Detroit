@@ -1,0 +1,186 @@
+{
+  "rules_version": "1.1.0",
+  "default_currency": "INR",
+  "default_rules_notice": "Default reference prices (INR / ₹), quantity thresholds, and coverage exclusions below are illustrative sample benchmarks for Indian hospital billing and are NOT verified market or tariff prices unless replaced with verified payer or hospital schedules.",
+  "quantity_defaults": {
+    "global_max_quantity": 30,
+    "verification_status": "illustrative_sample",
+    "source_label": "Illustrative Sample Quantity Threshold (Unverified)"
+  },
+  "price_tolerance_multiplier": 1.5,
+  "high_severity_price_multiplier": 2.5,
+  "reference_prices": [
+    {
+      "rule_id": "price-consultation",
+      "canonical_name": "General Medicine Consultation",
+      "aliases": ["general medicine consultation", "physician consultation", "doctor consultation", "opd consultation"],
+      "reference_unit_price": 800.0,
+      "max_expected_multiplier": 1.6,
+      "currency": "INR",
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Benchmark (INR, Unverified Market Price)"
+    },
+    {
+      "rule_id": "price-cbc",
+      "canonical_name": "Complete Blood Count (CBC)",
+      "aliases": ["complete blood count", "cbc", "cbc blood panel", "hemogram"],
+      "reference_unit_price": 450.0,
+      "max_expected_multiplier": 1.6,
+      "currency": "INR",
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Benchmark (INR, Unverified Market Price)"
+    },
+    {
+      "rule_id": "price-mri-brain",
+      "canonical_name": "MRI Brain Scan",
+      "aliases": ["mri brain", "brain mri", "mri scan"],
+      "reference_unit_price": 6500.0,
+      "max_expected_multiplier": 1.5,
+      "currency": "INR",
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Benchmark (INR, Unverified Market Price)"
+    },
+    {
+      "rule_id": "price-chest-xray",
+      "canonical_name": "Chest X-Ray",
+      "aliases": ["chest x-ray", "chest xray", "x-ray chest", "radiograph chest"],
+      "reference_unit_price": 550.0,
+      "max_expected_multiplier": 1.6,
+      "currency": "INR",
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Benchmark (INR, Unverified Market Price)"
+    },
+    {
+      "rule_id": "price-ultrasound",
+      "canonical_name": "Ultrasound Scan",
+      "aliases": ["ultrasound", "sonography", "usg abdomen"],
+      "reference_unit_price": 1500.0,
+      "max_expected_multiplier": 1.6,
+      "currency": "INR",
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Benchmark (INR, Unverified Market Price)"
+    },
+    {
+      "rule_id": "price-ecg",
+      "canonical_name": "Electrocardiogram (ECG)",
+      "aliases": ["ecg", "ekg", "electrocardiogram"],
+      "reference_unit_price": 400.0,
+      "max_expected_multiplier": 1.6,
+      "currency": "INR",
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Benchmark (INR, Unverified Market Price)"
+    },
+    {
+      "rule_id": "price-iv-saline",
+      "canonical_name": "IV Normal Saline 500ml",
+      "aliases": ["iv saline", "normal saline", "ns 500ml", "saline 500ml"],
+      "reference_unit_price": 120.0,
+      "max_expected_multiplier": 1.75,
+      "currency": "INR",
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Benchmark (INR, Unverified Market Price)"
+    },
+    {
+      "rule_id": "price-paracetamol",
+      "canonical_name": "Paracetamol / Acetaminophen Tablet",
+      "aliases": ["paracetamol", "acetaminophen", "dolo 650", "crocin"],
+      "reference_unit_price": 5.0,
+      "max_expected_multiplier": 2.0,
+      "currency": "INR",
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Benchmark (INR, Unverified Market Price)"
+    },
+    {
+      "rule_id": "price-cefotaxime",
+      "canonical_name": "Cefotaxime 1g Injection",
+      "aliases": ["cefotaxime", "cefotaxime 1g"],
+      "reference_unit_price": 180.0,
+      "max_expected_multiplier": 1.6,
+      "currency": "INR",
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Benchmark (INR, Unverified Market Price)"
+    },
+    {
+      "rule_id": "price-amoxicillin",
+      "canonical_name": "Amoxicillin 500mg",
+      "aliases": ["amoxicillin", "augmentin"],
+      "reference_unit_price": 18.0,
+      "max_expected_multiplier": 2.0,
+      "currency": "INR",
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Benchmark (INR, Unverified Market Price)"
+    }
+  ],
+  "quantity_rules": [
+    {
+      "rule_id": "qty-imaging",
+      "category": "Single-Session Diagnostic Imaging",
+      "keywords": ["mri", "ct scan", "x-ray", "xray", "ultrasound", "sonography"],
+      "max_expected_quantity": 1,
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Rule (Unverified)"
+    },
+    {
+      "rule_id": "qty-lab-panel",
+      "category": "Diagnostic Lab / Cardiology Panel",
+      "keywords": ["complete blood count", "cbc", "ecg", "ekg", "lipid profile", "liver function"],
+      "max_expected_quantity": 2,
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Rule (Unverified)"
+    },
+    {
+      "rule_id": "qty-consultation",
+      "category": "Physician / Specialist Consultation",
+      "keywords": ["consultation", "specialist visit", "doctor visit"],
+      "max_expected_quantity": 2,
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Rule (Unverified)"
+    },
+    {
+      "rule_id": "qty-consumables",
+      "category": "Disposable Medical Consumables",
+      "keywords": ["gloves", "syringe", "gauze", "bandage", "cannula", "mask"],
+      "max_expected_quantity": 15,
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Rule (Unverified)"
+    }
+  ],
+  "coverage_rules": [
+    {
+      "rule_id": "cov-admin-fee",
+      "category": "Administrative & Processing Fees",
+      "keywords": ["registration fee", "admission kit", "administrative fee", "documentation fee", "medical record fee", "file charge"],
+      "reason": "Administrative, admission kit, and medical record handling fees are frequently excluded or non-reimbursable under standard health insurance policies.",
+      "severity": "medium",
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Coverage Exclusion (Unverified)"
+    },
+    {
+      "rule_id": "cov-comfort-items",
+      "category": "Personal Comfort & Non-Medical Supplies",
+      "keywords": ["toiletries", "hygiene kit", "patient kit", "guest meal", "attendant meal", "tv charge", "wifi", "telephone", "linen fee"],
+      "reason": "Personal comfort items, attendant meals, and non-medical amenities are typically classified as non-covered patient-pay items.",
+      "severity": "medium",
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Coverage Exclusion (Unverified)"
+    },
+    {
+      "rule_id": "cov-supplements",
+      "category": "Over-the-Counter / Wellness Supplements",
+      "keywords": ["multivitamin", "protein powder", "nutritional supplement", "wellness pack"],
+      "reason": "Nutritional supplements and routine wellness products may require specific medical-necessity documentation or be excluded from coverage.",
+      "severity": "low",
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Coverage Exclusion (Unverified)"
+    },
+    {
+      "rule_id": "cov-routine-sundries",
+      "category": "Unbundled Routine Sundries",
+      "keywords": ["thermometer", "cotton swab", "tissue", "sanitizing wipe", "disposable apron"],
+      "reason": "Low-cost routine sundries are often bundled into room/nursing charges and may be denied if billed separately.",
+      "severity": "low",
+      "verification_status": "illustrative_sample",
+      "source_label": "Illustrative Sample Coverage Exclusion (Unverified)"
+    }
+  ]
+}
